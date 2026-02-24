@@ -68,7 +68,7 @@ public class NotificationController {
     @Auth
     @Operation(summary = "获取TG最近消息")
     @PostMapping("/updates")
-    public Result<Map<String, String>> getUpdates(NotificationConfig notificationConfig) {
+    public Result<Map<String, String>> getUpdates(@RequestBody NotificationConfig notificationConfig) {
         Map<String, String> map = TelegramNotification.getUpdates(notificationConfig);
         return Result.success(map);
     }
